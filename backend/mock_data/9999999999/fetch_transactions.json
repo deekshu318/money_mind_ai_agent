@@ -1,0 +1,39 @@
+[
+  {"date": "2026-01-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-01-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-01-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-01-15", "amount": 1500.0, "merchant": "BigBasket", "category": "Groceries", "type": "DEBIT"},
+  {"date": "2026-01-20", "amount": 850.0, "merchant": "Swiggy", "category": "Food", "type": "DEBIT"},
+  
+  {"date": "2026-02-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-02-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-02-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-02-14", "amount": 1200.0, "merchant": "Zomato", "category": "Food", "type": "DEBIT"},
+  {"date": "2026-02-28", "amount": 3500.0, "merchant": "Fuel", "category": "Transport", "type": "DEBIT"},
+  
+  {"date": "2026-03-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-03-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-03-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-03-18", "amount": 1800.0, "merchant": "Swiggy", "category": "Food", "type": "DEBIT"},
+  
+  {"date": "2026-04-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-04-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-04-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-04-22", "amount": 2200.0, "merchant": "BigBasket", "category": "Groceries", "type": "DEBIT"},
+  
+  {"date": "2026-05-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-05-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-05-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-05-20", "amount": 15000.0, "merchant": "Apollo Hospital", "category": "Medical", "type": "DEBIT"},
+  {"date": "2026-05-25", "amount": 950.0, "merchant": "Swiggy", "category": "Food", "type": "DEBIT"},
+  
+  {"date": "2026-06-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-06-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-06-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-06-15", "amount": 45000.0, "merchant": "Apple Store", "category": "Shopping", "type": "DEBIT"},
+  {"date": "2026-06-25", "amount": 1300.0, "merchant": "Zomato", "category": "Food", "type": "DEBIT"},
+  
+  {"date": "2026-07-01", "amount": 2000.0, "merchant": "Cult.fit", "category": "Fitness", "type": "DEBIT"},
+  {"date": "2026-07-05", "amount": 649.0, "merchant": "Netflix", "category": "Entertainment", "type": "DEBIT"},
+  {"date": "2026-07-10", "amount": 119.0, "merchant": "Spotify", "category": "Entertainment", "type": "DEBIT"}
+]

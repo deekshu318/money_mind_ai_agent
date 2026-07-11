@@ -1,0 +1,19 @@
+[
+  {
+    "symbol": "TCS.NS",
+    "current_value": 180000.0,
+    "invested_value": 150000.0,
+    "transactions": [
+      {"date": "2024-05-10", "amount": -100000.0, "units": 30.0, "type": "BUY"},
+      {"date": "2024-11-10", "amount": -50000.0, "units": 14.0, "type": "BUY"}
+    ]
+  },
+  {
+    "symbol": "RELIANCE.NS",
+    "current_value": 120000.0,
+    "invested_value": 110000.0,
+    "transactions": [
+      {"date": "2024-09-01", "amount": -110000.0, "units": 45.0, "type": "BUY"}
+    ]
+  }
+]

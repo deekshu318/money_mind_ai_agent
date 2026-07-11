@@ -1,0 +1,21 @@
+[
+  {
+    "fund_name": "Parag Parikh Flexi Cap",
+    "current_value": 350000.0,
+    "invested_value": 250000.0,
+    "transactions": [
+      {"date": "2024-07-15", "amount": -100000.0, "units": 1000.0, "type": "BUY"},
+      {"date": "2025-01-15", "amount": -100000.0, "units": 900.0, "type": "BUY"},
+      {"date": "2025-07-15", "amount": -50000.0, "units": 400.0, "type": "BUY"}
+    ]
+  },
+  {
+    "fund_name": "Axis Small Cap Fund",
+    "current_value": 250000.0,
+    "invested_value": 200000.0,
+    "transactions": [
+      {"date": "2024-08-10", "amount": -100000.0, "units": 1500.0, "type": "BUY"},
+      {"date": "2025-02-10", "amount": -100000.0, "units": 1400.0, "type": "BUY"}
+    ]
+  }
+]

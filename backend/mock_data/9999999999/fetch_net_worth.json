@@ -1,0 +1,29 @@
+{
+  "total_assets": 1250000.0,
+  "total_liabilities": 450000.0,
+  "net_worth": 800000.0,
+  "net_worth_history": [
+    {"month": "2025-08", "net_worth": 720000.0},
+    {"month": "2025-09", "net_worth": 735000.0},
+    {"month": "2025-10", "net_worth": 742000.0},
+    {"month": "2025-11", "net_worth": 750000.0},
+    {"month": "2025-12", "net_worth": 768000.0},
+    {"month": "2026-01", "net_worth": 772000.0},
+    {"month": "2026-02", "net_worth": 780000.0},
+    {"month": "2026-03", "net_worth": 785000.0},
+    {"month": "2026-04", "net_worth": 792000.0},
+    {"month": "2026-05", "net_worth": 790000.0},
+    {"month": "2026-06", "net_worth": 795000.0},
+    {"month": "2026-07", "net_worth": 800000.0}
+  ],
+  "assets": {
+    "bank_balances": 250000.0,
+    "mutual_funds": 600000.0,
+    "stocks": 300000.0,
+    "epf": 100000.0
+  },
+  "liabilities": {
+    "loans": 350000.0,
+    "credit_cards": 100000.0
+  }
+}
