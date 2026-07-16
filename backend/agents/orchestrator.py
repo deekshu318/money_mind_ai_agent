@@ -25,8 +25,11 @@ def get_net_worth_insights() -> Dict[str, Any]:
     Retrieves the current net worth summary, including assets, liabilities, and growth trend.
     """
     session = get_active_session()
-    res = consolidate_net_worth(session.get("assets", {}), session.get("liabilities", {}))
-    res_growth = calculate_growth_rate(session.get("net_worth_history", []))
+    nw_data = session.get("net_worth", {})
+    assets = nw_data.get("assets", {})
+    liabilities = nw_data.get("liabilities", {})
+    res = consolidate_net_worth(assets, liabilities)
+    res_growth = calculate_growth_rate(nw_data.get("net_worth_history", []))
     res.update(res_growth)
     return res
 
@@ -119,7 +122,9 @@ def recommend_surplus_cash_allocation(cash_amount: float) -> Dict[str, Any]:
     mfs = session.get("mutual_funds", [])
     underperforming_mfs = [f["fund_name"] for f in mfs if f.get("current_value", 0) > 0 and f.get("xirr", 0) < 12.0]
     
-    bank_bal = session.get("assets", {}).get("bank_balances", 0.0)
+    nw_data = session.get("net_worth", {})
+    assets = nw_data.get("assets", {})
+    bank_bal = assets.get("bank_balances", 0.0)
     
     return {
         "surplus_amount": cash_amount,

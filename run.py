@@ -77,14 +77,6 @@ def main():
     processes.append(p_mcp)
     print("  [OK] Secondary MCP Server running on http://127.0.0.1:8001")
     
-    # 4. Start Streamlit Frontend
-    print("  [OK] Launching Streamlit Frontend...")
-    p_streamlit = subprocess.Popen(
-        [sys.executable, "-m", "streamlit", "run", "frontend/app.py"],
-        env=backend_env
-    )
-    processes.append(p_streamlit)
-    
     print("\nAll servers are active! Press Ctrl+C to terminate.")
     
     # Keep the script running

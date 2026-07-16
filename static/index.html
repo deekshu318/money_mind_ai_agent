@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant — Monarch Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Monarch-inspired Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-logo-icon"></span>
+                <h2>Monarch</h2>
+            </div>
+            <nav style="flex-grow: 1;">
+                <ul class="nav-links">
+                    <li><a href="#">🏠 Dashboard</a></li>
+                    <li><a href="#">💳 Accounts</a></li>
+                    <li><a href="#">📝 Transactions</a></li>
+                    <li><a href="#">📊 Cash Flow</a></li>
+                    <li><a href="#">📈 Reports</a></li>
+                    <li><a href="#">💰 Budget</a></li>
+                    <li><a href="#">🎯 Goals</a></li>
+                    <li><a href="/static/dashboard.html">💼 Investments</a></li>
+                    <li class="active"><a href="/static/index.html">💬 AI Assistant</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div id="session-status" class="status-badge status-disconnected">Disconnected</div>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Connection Setup Page -->
+            <div id="connect-screen" class="connect-container">
+                <div class="glass-card" style="text-align: center; margin-top: 60px; padding: 32px;">
+                    <h1 style="font-weight: 800; font-size: 1.8rem; margin-bottom: 8px; color: #0f172a;">Connect Your Twin</h1>
+                    <p style="color: #64748b; margin-bottom: 24px; font-size: 0.95rem;">Synchronize your accounts via Fi Money's secure MCP Stream for AI-driven insights.</p>
+                    
+                    <form id="connect-form">
+                        <div class="form-group" style="text-align: left;">
+                            <label for="phone-number">Registered Phone Number</label>
+                            <input type="text" id="phone-number" class="form-input" placeholder="e.g. 9999999999 for Demo" required>
+                        </div>
+                        <div class="form-group" style="text-align: left; margin-bottom: 24px;">
+                            <label for="passcode">Secure Passcode / Auth Token</label>
+                            <input type="password" id="passcode" class="form-input" placeholder="••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; font-weight: 600;">Establish Secure Connection</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Conversational Chat Dashboard (Visible when connected) -->
+            <div id="chat-screen" class="chat-wrapper" style="display: none;">
+                <!-- Header -->
+                <div style="margin-bottom: 24px;">
+                    <h1 style="font-weight: 800; font-size: 1.8rem; color: #0f172a;">AI Financial Advisor</h1>
+                    <p style="color: #64748b; font-size: 0.95rem;">Talk to your orchestrated specialist agents for balance sheet audits and cash flow planning.</p>
+                </div>
+
+                <!-- Proactive Alerts Container -->
+                <div id="alerts-container"></div>
+
+                <!-- Chat History Window -->
+                <div id="chat-history" class="chat-history">
+                    <div class="message-bubble message-assistant">
+                        <span class="agent-tag">Twin Orchestrator</span>
+                        <p>Welcome! I'm your FinTwin Orchestrator. I coordinate specialist agents (Net Worth, Goals, Debt, Portfolio, Anomalies, and Surplus Cash) to audit your finances. How can I help you today?</p>
+                    </div>
+                </div>
+
+                <!-- Chat Input Controls -->
+                <form id="chat-form" class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your financial query (e.g. 'I have 2 lakhs, what should I do?')..." required>
+                    <button type="submit" id="send-btn">Send Query</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- App Logic Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

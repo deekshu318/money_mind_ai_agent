@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investments — Monarch Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Chart.js for beautiful analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Monarch-inspired Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-logo-icon"></span>
+                <h2>Monarch</h2>
+            </div>
+            <nav style="flex-grow: 1;">
+                <ul class="nav-links">
+                    <li><a href="#">🏠 Dashboard</a></li>
+                    <li><a href="#">💳 Accounts</a></li>
+                    <li><a href="#">📝 Transactions</a></li>
+                    <li><a href="#">📊 Cash Flow</a></li>
+                    <li><a href="#">📈 Reports</a></li>
+                    <li><a href="#">💰 Budget</a></li>
+                    <li><a href="#">🎯 Goals</a></li>
+                    <li class="active"><a href="/static/dashboard.html">💼 Investments</a></li>
+                    <li><a href="/static/index.html">💬 AI Assistant</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div id="session-status" class="status-badge status-disconnected">Disconnected</div>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Connection Warning (If disconnected) -->
+            <div id="disconnect-warning" class="connect-container" style="display: block;">
+                <div class="glass-card" style="text-align: center; margin-top: 60px; padding: 32px;">
+                    <h2 style="font-weight: 700; margin-bottom: 12px; color: #ef4444;">Twin Not Connected</h2>
+                    <p style="color: #64748b; margin-bottom: 24px; font-size: 0.95rem;">You need to connect to your twin profile to view the investment dashboard.</p>
+                    <a href="/static/index.html" class="btn-primary" style="display: block; text-decoration: none; text-align: center; font-weight: 600;">Go to AI Assistant / Login</a>
+                </div>
+            </div>
+
+            <!-- Investment Dashboard Screen (Visible when connected) -->
+            <div id="dashboard-screen" style="display: none;">
+                
+                <!-- Top Navigation & Page Title Header -->
+                <div class="dashboard-header-container">
+                    <div class="dashboard-title-area">
+                        <h1>Investments</h1>
+                    </div>
+                </div>
+
+                <!-- Subnav Tabs & Filters Row -->
+                <div class="top-filters-row">
+                    <!-- Tabs on the left -->
+                    <div class="subnav-tabs">
+                        <div class="subnav-tab active">Holdings</div>
+                        <div class="subnav-tab">Allocation</div>
+                        <div class="subnav-tab">Performance</div>
+                    </div>
+
+                    <!-- Time filter and account dropdown on the right -->
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div class="time-filters">
+                            <button class="time-btn">1W</button>
+                            <button class="time-btn">1M</button>
+                            <button class="time-btn active">3M</button>
+                            <button class="time-btn">6M</button>
+                            <button class="time-btn">YTD</button>
+                            <button class="time-btn">1Y</button>
+                            <button class="time-btn">5Y</button>
+                        </div>
+                        <select class="account-filter-select">
+                            <option>All accounts</option>
+                            <option>Fi Savings Account</option>
+                            <option>Mutual Funds Broker</option>
+                            <option>Credit Cards / Liabilities</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Summary Cards (Top Row) -->
+                <div class="summary-cards-row">
+                    <div class="summary-kpi-card">
+                        <span class="card-top-border" style="background-color: #2563eb;"></span>
+                        <div class="summary-kpi-label">Your Portfolio</div>
+                        <div id="kpi-portfolio-growth" class="summary-kpi-val">0.00%</div>
+                        <div class="summary-kpi-today">PAST 3 MONTHS &bull; TODAY: <span id="kpi-portfolio-today" style="color: #10b981; font-weight: 700;">+0.12%</span></div>
+                    </div>
+                    
+                    <div class="summary-kpi-card">
+                        <span class="card-top-border" style="background-color: #38bdf8;"></span>
+                        <div class="summary-kpi-label">S&P 500</div>
+                        <div id="kpi-benchmark-growth" class="summary-kpi-val">0.00%</div>
+                        <div class="summary-kpi-today">PAST 3 MONTHS &bull; TODAY: <span style="color: #10b981; font-weight: 700;">+0.45%</span></div>
+                    </div>
+                    
+                    <div class="summary-kpi-card">
+                        <span class="card-top-border" style="background-color: #e2e8f0;"></span>
+                        <div class="summary-kpi-label">US Stocks</div>
+                        <div id="kpi-equity-growth" class="summary-kpi-val">0.00%</div>
+                        <div class="summary-kpi-today">PAST 3 MONTHS &bull; TODAY: <span style="color: #64748b; font-weight: 700;">--</span></div>
+                    </div>
+                    
+                    <div class="summary-kpi-card">
+                        <span class="card-top-border" style="background-color: #e2e8f0;"></span>
+                        <div class="summary-kpi-label">US Bonds</div>
+                        <div id="kpi-fixed-income-growth" class="summary-kpi-val">0.00%</div>
+                        <div class="summary-kpi-today">PAST 3 MONTHS &bull; TODAY: <span style="color: #64748b; font-weight: 700;">--</span></div>
+                    </div>
+                </div>
+
+                <!-- Main Line Chart Section -->
+                <div class="main-chart-card">
+                    <div class="chart-header-row">
+                        <div style="font-weight: 700; font-size: 1.1rem; color: #0f172a;">Performance Over Time</div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: #2563eb;"></span>
+                                Your Portfolio
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: #38bdf8;"></span>
+                                S&P 500
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container-box">
+                        <canvas id="performanceLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Additional Financial Twin Auditing Sections -->
+                <div class="tab-container" style="margin-top: 36px;">
+                    <div class="dashboard-tab active" data-tab="tab-networth">📈 Balance Sheet</div>
+                    <div class="dashboard-tab" data-tab="tab-debt">💸 Debt Optimization</div>
+                    <div class="dashboard-tab" data-tab="tab-anomalies">⚠️ Anomalies & Subscriptions</div>
+                </div>
+
+                <!-- Balance Sheet Pane -->
+                <div id="tab-networth" class="tab-pane active">
+                    <div class="dashboard-grid">
+                        <div class="kpi-card">
+                            <div id="kpi-net-worth" class="kpi-value">₹0</div>
+                            <div class="kpi-label">Net Worth</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div id="kpi-assets" class="kpi-value">₹0</div>
+                            <div class="kpi-label">Total Assets</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div id="kpi-liabilities" class="kpi-value">₹0</div>
+                            <div class="kpi-label">Total Liabilities</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div id="kpi-growth" class="kpi-value">0%</div>
+                            <div class="kpi-label">MoM Growth Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debt Pane -->
+                <div id="tab-debt" class="tab-pane">
+                    <div class="glass-card">
+                        <h3 style="font-weight: 700; margin-bottom: 12px; font-size: 1.1rem;">Avalanche vs Snowball Schedules</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">
+                            Adjust the range slider to simulate accelerating payoff curves by putting more of your surplus cash into monthly debt payments.
+                        </p>
+                        <div class="range-slider-container" style="margin-bottom: 24px;">
+                            <input type="range" id="extra-payment-slider" min="0" max="100000" step="5000" value="15000">
+                            <span id="extra-payment-val" class="range-value">₹15,000</span>
+                        </div>
+                        <div class="chart-container-box" style="height: 300px;">
+                            <canvas id="debtPayoffChart"></canvas>
+                        </div>
+                        <div class="dashboard-grid" style="margin-top: 24px;">
+                            <div class="kpi-card">
+                                <div id="debt-avalanche-time" class="kpi-value" style="font-size: 1.4rem;">0 Months</div>
+                                <div class="kpi-label">Avalanche Payoff Time</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div id="debt-snowball-time" class="kpi-value" style="font-size: 1.4rem; color: #c084fc;">0 Months</div>
+                                <div class="kpi-label">Snowball Payoff Time</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div id="debt-interest-saved" class="kpi-value" style="font-size: 1.4rem; color: #10b981;">₹0</div>
+                                <div class="kpi-label">Avalanche Interest Saved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anomalies & Subscriptions Pane -->
+                <div id="tab-anomalies" class="tab-pane">
+                    <div class="glass-card" style="margin-bottom: 24px;">
+                        <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 16px;">Spend Anomaly Auditing</h3>
+                        <div class="twin-table-container">
+                            <table class="twin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Z-Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="anomalies-table-body">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: #64748b;">No anomalies loaded.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 16px;">Active Subscriptions Audit</h3>
+                        <div class="twin-table-container">
+                            <table class="twin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Merchant</th>
+                                        <th>Monthly Cost</th>
+                                        <th>Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscriptions-table-body">
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: #64748b;">No subscriptions loaded.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard Logic Script -->
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

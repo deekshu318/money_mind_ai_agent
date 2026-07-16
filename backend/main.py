@@ -1,5 +1,7 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from typing import Dict, Any, Optional
 import uvicorn
@@ -19,7 +21,7 @@ logger = logging.getLogger("FinTwinBackend")
 
 app = FastAPI(title="FinTwin Backend", version="1.0.0")
 
-# Enable CORS for Streamlit
+# Enable CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -27,6 +29,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Redirect root path to static index.html
+@app.get("/")
+async def root_redirect():
+    return RedirectResponse(url="/static/index.html")
+
+# Mount static files folder
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Shared in-memory insights store for the secondary MCP server
 COMPUTED_INSIGHTS_CACHE: Dict[str, Any] = {
